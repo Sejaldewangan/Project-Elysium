@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ---- Elysium palette ---- */
+  --color-void: #04060f;
+  --color-midnight: #0a1128;
+  --color-deep: #101b3c;
+  --color-cyan: #5ce1ff;
+  --color-cyan-dim: #2e8fb0;
+  --color-neon: #a06bff;
+  --color-gold: #e6c07a;
+  --color-frost: #eef3fb;
+  --color-frost-dim: #9fb0c9;
+
+  /* ---- Typography ---- */
+  --font-display: var(--font-unbounded), sans-serif;
+  --font-body: var(--font-grotesk), sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+
+  /* ---- Motion ---- */
+  --ease-cinematic: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-ripple: ripple 0.7s ease-out forwards;
+  --animate-orb-pulse: orb-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes ripple {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(32);
+    opacity: 0;
+  }
+}
+
+@keyframes orb-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 24px -4px rgba(92, 225, 255, 0.55),
+      0 0 64px -12px rgba(160, 107, 255, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 36px -2px rgba(92, 225, 255, 0.8),
+      0 0 90px -8px rgba(160, 107, 255, 0.5);
+  }
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--color-void);
+  color: var(--color-frost);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-cyan) 30%, transparent);
+  color: var(--color-frost);
+}
+
+/* Focus ring — keyboard only */
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Scrollbar hidden — scroll is a cinematic control, not a document */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+html {
+  scrollbar-width: none;
+}
+
+/* Screen-reader-only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Quiet every decorative CSS animation when the OS asks for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+}
